@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anushka's Cute Portfolio</title>
+  <!-- Handwritten Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+  <!-- Icons (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Animate.css for easy animations -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      font-family: 'Indie Flower', cursive;
+      background: linear-gradient(135deg, #ffe0ec 0%, #d4fbff 100%);
+      color: #6d5e7e;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 48px 0 32px;
+      background: #ffebf6;
+      box-shadow: 0 2px 16px #f6d5ec88;
+      position: relative;
+      z-index: 2;
+    }
+    header h1 {
+      font-size: 3rem;
+      color: #ff7eb9;
+      margin-bottom: 0.3em;
+      letter-spacing: 2px;
+    }
+    nav {
+      margin: 32px 0 16px;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 16px;
+      color: #24bfbf;
+      text-decoration: none;
+      font-size: 1.4rem;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #ff7eb9;
+      text-decoration: underline wavy;
+    }
+    .container {
+      max-width: 800px;
+      margin: 28px auto;
+      background: #fff9fcda;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 8px 32px #eec4ec55;
+      position: relative;
+      z-index: 2;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    h2 {
+      color: #b983ff;
+      margin-bottom: 16px;
+      font-size: 2rem;
+    }
+    .bio {
+      font-size: 1.3rem;
+      position: relative;
+      z-index: 2;
+    }
+    #typing {
+      display: inline-block;
+      color: #b983ff;
+      font-size: 1.18em;
+      padding-top: 10px;
+      font-family: inherit;
+      min-height: 1.8em;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+    /* Blobs canvas always behind content */
+    #blobs {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .skills-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+    .skills-list li {
+      background: #ffe0ec;
+      border-radius: 18px;
+      padding: 10px 18px;
+      font-size: 1.2rem;
+      color: #6d5e7e;
+      box-shadow: 2px 2px 8px #eec4ec33;
+      transition: transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skills-list li:hover {
+      transform: scale(1.08) rotate(-6deg);
+      background: #d4fbff;
+    }
+    .skills-list li:hover::after {
+      content: "";
+      position: absolute;
+      left: -100%;
+      top: 0; width: 100%; height: 100%;
+      background: linear-gradient(120deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.4) 60%, rgba(255,255,255,0.01) 100%);
+      animation: shimmer 0.8s forwards;
+      z-index: 10;
+    }
+    @keyframes shimmer {
+      to { left: 100%; }
+    }
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .project-card {
+      background: #f6d5ec80;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 4px #eec4ec22;
+      transition: box-shadow 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+    }
+    .project-card:hover {
+      box-shadow: 0 6px 24px #b983ff33;
+      transform: scale(1.03);
+    }
+    .project-icon {
+      font-size: 2.2rem;
+      margin-right: 16px;
+    }
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 36px;
+      justify-content: center;
+    }
+    .contact-list li {
+      font-size: 2rem;
+    }
+    .contact-list a {
+      color: #24bfbf;
+      transition: color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .contact-list a:hover {
+      color: #ff7eb9;
+      transform: scale(1.2) rotate(-8deg);
+      text-decoration: none;
+      animation: tada 0.5s;
+    }
+    .hidden {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="blobs"></canvas>
+  <header>
+    <h1 class="animate__animated animate__bounce">Heyyyyy, I'm Anushka kharatmol!</h1>
+    <nav class="animate__animated animate__fadeInDown">
+      <a href="#bio">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <div class="container">
+    <section id="bio" class="hidden">
+      <h2>About Me</h2>
+      <p class="bio">
+        I'm a 17-year-old student exploring the world of <strong>AI</strong> and <strong>design</strong>.<br/>
+        I love creating projects, learning new things, and sharing my journey.<br/>
+        My vibes? <span style="color: #ff7eb9;">Cute, creative, and a little quirky!</span>
+        <br>
+        <span id="typing"></span>
+      </p>
+    </section>
+    <section id="projects" class="hidden">
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="project-card animate__animated animate__fadeInLeft">
+          <span class="project-icon"><i class="fa-solid fa-robot"></i></span>
+          <div>
+            <strong>AI Uncringe Filter</strong><br/>
+            An AI project that fixes old embarrassing posts and makes them cool again.
+          </div>
+        </div>
+        <div class="project-card animate__animated animate__fadeInRight">
+          <span class="project-icon"><i class="fa-solid fa-hands"></i></span>
+          <div>
+            <strong>Sign Language Animator</strong><br/>
+            A project that turns text into sign language animations with live AI!
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="skills" class="hidden">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>C</li>
+        <li>C++</li>
+        <li>Python</li>
+        <li>HTML</li>
+        <li>AI & ML Basics</li>
+        <li>Design & Presentation</li>
+        <li>editing </li>
+      </ul>
+    </section>
+    <section id="contact" class="hidden">
+      <h2>Contact Me</h2>
+      <ul class="contact-list">
+        <li>
+          <a href="mailto:anushkakharatmol@gmail.com" title="Email">
+            <i class="fa-solid fa-envelope animate__animated"></i>
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com/anushka.kharatmol79" title="Instagram" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram animate__animated"></i>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/Anushka-Kharatmol" title="GitHub" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github animate__animated"></i>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </div>
+  <script>
+    // Animated BLobs
+    const canvas = document.getElementById("blobs");
+    if (canvas) {
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      const ctx = canvas.getContext("2d");
+      const blobs = Array.from({length: 8}).map(() => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 80 + Math.random() * 40,
+        c: ["#ffe0ec88","#d4fbff70","#b983ff55","#ffebf677","#24bfbf33"][Math.floor(Math.random()*5)],
+        dx: -0.4 + Math.random()*0.8,
+        dy: -0.4 + Math.random()*0.8
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        blobs.forEach(blob => {
+          ctx.beginPath();
+          ctx.arc(blob.x, blob.y, blob.r, 0, Math.PI*2);
+          ctx.fillStyle = blob.c;
+          ctx.fill();
+          blob.x += blob.dx;
+          blob.y += blob.dy;
+          if (blob.x < -100) blob.x = window.innerWidth+100;
+          if (blob.x > window.innerWidth+100) blob.x = -100;
+          if (blob.y < -100) blob.y = window.innerHeight+100;
+          if (blob.y > window.innerHeight+100) blob.y = -100;
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Typing animation
+    const words = ["Student.", "Dreamer.", "Maker.", "AI Explorer."];
+    let wordIndex = 0, charIndex = 0;
+    const typingEl = document.getElementById('typing');
+    function type() {
+      if (!typingEl) return;
+      const word = words[wordIndex];
+      typingEl.textContent = word.slice(0, charIndex + 1);
+      charIndex++;
+      if (charIndex === word.length) {
+        setTimeout(() => erase(), 900);
+      } else {
+        setTimeout(type, 130 + Math.random() * 50);
+      }
+    }
+    function erase() {
+      const word = words[wordIndex];
+      typingEl.textContent = word.slice(0, charIndex - 1);
+      charIndex--;
+      if (charIndex === 0) {
+        wordIndex = (wordIndex + 1) % words.length;
+        setTimeout(type, 450);
+      } else {
+        setTimeout(erase, 60);
+      }
+    }
+    if (typingEl) type();
+
+    // Animate on scroll for sections
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show', 'animate__animated', 'animate__fadeInUp');
+        }
+      });
+    }, { threshold: 0.18 });
+
+    document.querySelectorAll('.hidden').forEach(section => {
+      observer.observe(section);
+    });
+
+    // Bouncy icons in contact on hover
+    document.querySelectorAll('.contact-list i').forEach(icon => {
+      icon.addEventListener('mouseenter', () => {
+        icon.classList.remove('animate__tada');
+        void icon.offsetWidth; // hack to restart animation
+        icon.classList.add('animate__tada');
+      });
+      icon.addEventListener('mouseleave', () => {
+        icon.classList.remove('animate__tada');
+      });
+    });
+  </script>
+</body>
+</html>
